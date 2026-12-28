@@ -15,6 +15,7 @@ import {
 import { runInsideAngular } from "../../../../../platform/browser/run-inside-angular.operator";
 import { VaultPopupListFiltersService } from "../../../services/vault-popup-list-filters.service";
 import { VaultListFiltersComponent } from "../vault-list-filters/vault-list-filters.component";
+import { VaultQuickTypeFiltersComponent } from "../vault-quick-type-filters/vault-quick-type-filters.component";
 import { VaultSearchComponent } from "../vault-search/vault-search.component";
 
 // FIXME(https://bitwarden.atlassian.net/browse/CL-764): Migrate to OnPush
@@ -25,6 +26,7 @@ import { VaultSearchComponent } from "../vault-search/vault-search.component";
   imports: [
     VaultSearchComponent,
     VaultListFiltersComponent,
+    VaultQuickTypeFiltersComponent,
     DisclosureComponent,
     IconButtonModule,
     DisclosureTriggerForDirective,

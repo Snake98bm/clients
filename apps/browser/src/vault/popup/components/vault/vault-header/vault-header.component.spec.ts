@@ -97,6 +97,7 @@ describe("VaultHeaderComponent", () => {
             numberOfAppliedFilters$,
             filters$: new BehaviorSubject(emptyForm),
             filterForm: new FormBuilder().group(emptyForm),
+            cipherTypes$: new BehaviorSubject([]),
             filterVisibilityState$: state$,
             updateFilterVisibility: update,
           },
