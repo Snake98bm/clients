@@ -30,7 +30,15 @@
       [appAutofocus]="autofocusSearch"
     ></bit-search>
 
+    <app-vault-quick-type-filters
+      slot="below-search"
+      [options]="cipherTypeOptions()"
+      [selected]="$any(typeMenu.value())"
+      (selectedChange)="typeMenu.setValue($event)"
+    ></app-vault-quick-type-filters>
+
     <bit-filter-menu
+      #typeMenu
       key="cipherType"
       [placeholderText]="'type' | i18n"
       [unsetLabel]="'all' | i18n"

@@ -26,7 +26,12 @@
     }
   </div>
 </div>
-<app-vault-quick-type-filters></app-vault-quick-type-filters>
+<app-vault-quick-type-filters
+  class="tw-block tw-mt-2"
+  [options]="cipherTypes$ | async"
+  [selected]="selectedCipherType$ | async"
+  (selectedChange)="setCipherType($event)"
+></app-vault-quick-type-filters>
 <bit-disclosure
   #disclosureRef
   [open]="initialDisclosureVisibility$ | async"

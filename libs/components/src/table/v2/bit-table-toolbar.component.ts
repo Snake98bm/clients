@@ -274,6 +274,12 @@ export class BitTableToolbarComponent {
     ...(this.isList() ? ["tw-pt-0", "tw-pb-2"] : ["tw-py-3"]),
   ]);
 
+  protected readonly belowSearchClasses = computed(() => [
+    this.insetX(),
+    "tw-pb-2",
+    "empty:tw-hidden",
+  ]);
+
   protected readonly searchRowClasses = computed(() => [
     "tw-flex",
     "tw-flex-wrap",

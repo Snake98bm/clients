@@ -100,6 +100,7 @@ import { PopupCipherViewLike } from "../../../views/popup-cipher.view";
 import { ItemCopyActionsComponent } from "../item-copy-action/item-copy-actions.component";
 import { ItemMoreOptionsComponent } from "../item-more-options/item-more-options.component";
 import { VaultFiltersTourComponent } from "../vault-filters-tour/vault-filters-tour.component";
+import { VaultQuickTypeFiltersComponent } from "../vault-quick-type-filters/vault-quick-type-filters.component";
 import { VAULT_ROW_ICON, VaultRowIcon } from "../vault-row-slots/vault-row-icon.token";
 import { VaultRowSubtitleComponent } from "../vault-row-slots/vault-row-subtitle.component";
 
@@ -158,6 +159,7 @@ function contributedFilter(filter: VaultItemFilter | null): VaultItemFilter | nu
     ScrollCollapseSourceDirective,
     CollapseOnScrollDirective,
     FilterMenuModule,
+    VaultQuickTypeFiltersComponent,
     IconButtonModule,
     IconComponent,
     SearchModule,

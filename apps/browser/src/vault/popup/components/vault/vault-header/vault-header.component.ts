@@ -2,10 +2,11 @@
 // @ts-strict-ignore
 import { CommonModule } from "@angular/common";
 import { Component, inject, NgZone, ViewChild } from "@angular/core";
-import { combineLatest, map, take } from "rxjs";
+import { combineLatest, map, startWith, take } from "rxjs";
 
 import { JslibModule } from "@bitwarden/angular/jslib.module";
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
+import { CipherType } from "@bitwarden/common/vault/enums";
 import {
   DisclosureComponent,
   DisclosureTriggerForDirective,
@@ -50,6 +51,13 @@ export class VaultHeaderComponent {
 
   protected numberOfAppliedFilters$ = this.vaultPopupListFiltersService.numberOfAppliedFilters$;
 
+  protected cipherTypes$ = this.vaultPopupListFiltersService.cipherTypes$;
+
+  protected selectedCipherType$ =
+    this.vaultPopupListFiltersService.filterForm.controls.cipherType.valueChanges.pipe(
+      startWith(this.vaultPopupListFiltersService.filterForm.controls.cipherType.value),
+    );
+
   /** Emits true when the number of filters badge should be applied. */
   protected showBadge$ = combineLatest([
     this.numberOfAppliedFilters$,
@@ -73,6 +81,10 @@ export class VaultHeaderComponent {
     private vaultPopupListFiltersService: VaultPopupListFiltersService,
     private i18nService: I18nService,
   ) {}
+
+  protected setCipherType(type: CipherType | null) {
+    this.vaultPopupListFiltersService.filterForm.controls.cipherType.setValue(type);
+  }
 
   async toggleFilters(isShown: boolean) {
     await this.vaultPopupListFiltersService.updateFilterVisibility(isShown);

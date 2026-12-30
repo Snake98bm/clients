@@ -48,6 +48,10 @@
       <ng-content select="[slot=end]"></ng-content>
     </bit-button-group>
   </div>
+  <!-- Optional content under the search row, e.g. a row of one-click filter shortcuts. -->
+  <div [class]="belowSearchClasses()">
+    <ng-content select="[slot=below-search]"></ng-content>
+  </div>
   <!--
     The filter row: the projected chips and the item count. Hidden (not removed) while
     collapsed so the chips stay instantiated to back the dialog and the active-filter chips below.

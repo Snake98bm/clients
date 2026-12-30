@@ -1,53 +1,37 @@
 import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { FormBuilder } from "@angular/forms";
-import { BehaviorSubject } from "rxjs";
 
 import { I18nService } from "@bitwarden/common/platform/abstractions/i18n.service";
 import { CipherType } from "@bitwarden/common/vault/enums";
 import { ChipGroupItem } from "@bitwarden/components";
-
-import {
-  PopupListFilter,
-  VaultPopupListFiltersService,
-} from "../../../services/vault-popup-list-filters.service";
 
 import { VaultQuickTypeFiltersComponent } from "./vault-quick-type-filters.component";
 
 describe("VaultQuickTypeFiltersComponent", () => {
   let fixture: ComponentFixture<VaultQuickTypeFiltersComponent>;
   let component: VaultQuickTypeFiltersComponent;
-  let filterForm: ReturnType<FormBuilder["group"]>;
+  let emitted: (CipherType | null)[];
 
   const chips = (): ChipGroupItem[] => (component as any).chips();
   const select = (id: string) => (component as any).select({ id, label: id });
+  const setSelected = (type: CipherType | null) => {
+    fixture.componentRef.setInput("selected", type);
+    fixture.detectChanges();
+  };
 
   beforeEach(async () => {
-    filterForm = new FormBuilder().group<PopupListFilter>({
-      organization: null,
-      collection: null,
-      folder: null,
-      cipherType: null,
-    });
-
     await TestBed.configureTestingModule({
       imports: [VaultQuickTypeFiltersComponent],
-      providers: [
-        { provide: I18nService, useValue: { t: (key: string) => key } },
-        {
-          provide: VaultPopupListFiltersService,
-          useValue: {
-            filterForm,
-            cipherTypes$: new BehaviorSubject([
-              { value: CipherType.Login, label: "typeLogin", icon: "bwi-globe" },
-              { value: CipherType.SecureNote, label: "typeNote", icon: "bwi-sticky-note" },
-            ]),
-          },
-        },
-      ],
+      providers: [{ provide: I18nService, useValue: { t: (key: string) => key } }],
     }).compileComponents();
 
     fixture = TestBed.createComponent(VaultQuickTypeFiltersComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput("options", [
+      { value: CipherType.Login, label: "typeLogin", icon: "bwi-globe" },
+      { value: CipherType.SecureNote, label: "typeNote", icon: "bwi-sticky-note" },
+    ]);
+    emitted = [];
+    component.selectedChange.subscribe((v) => emitted.push(v));
     fixture.detectChanges();
   });
 
@@ -57,34 +41,28 @@ describe("VaultQuickTypeFiltersComponent", () => {
       ["typeLogin", "subtle"],
       ["typeNote", "subtle"],
     ]);
+    expect(fixture.nativeElement.querySelectorAll("button").length).toBe(3);
   });
 
-  it("sets the type filter when a type chip is selected", () => {
+  it("emits the type when a type chip is clicked", () => {
     select(String(CipherType.SecureNote));
-
-    expect(filterForm.value.cipherType).toBe(CipherType.SecureNote);
-    expect(chips().find((c) => c.label === "typeNote")?.variant).toBe("primary");
-    expect(chips().find((c) => c.label === "all")?.variant).toBe("subtle");
+    expect(emitted).toEqual([CipherType.SecureNote]);
   });
 
-  it("clears the type filter when All is selected", () => {
-    filterForm.patchValue({ cipherType: CipherType.Login });
-
+  it("emits null when All is clicked", () => {
+    setSelected(CipherType.Login);
     select("all");
-
-    expect(filterForm.value.cipherType).toBeNull();
+    expect(emitted).toEqual([null]);
   });
 
-  it("clears the type filter when the selected type chip is selected again", () => {
+  it("emits null when the selected chip is clicked again", () => {
+    setSelected(CipherType.Login);
     select(String(CipherType.Login));
-    select(String(CipherType.Login));
-
-    expect(filterForm.value.cipherType).toBeNull();
+    expect(emitted).toEqual([null]);
   });
 
-  it("follows the type chosen in the filter panel", () => {
-    filterForm.patchValue({ cipherType: CipherType.Login });
-
-    expect(chips().find((c) => c.label === "typeLogin")?.variant).toBe("primary");
+  it("highlights the selected type", () => {
+    setSelected(CipherType.SecureNote);
+    expect(chips().map((c) => c.variant)).toEqual(["subtle", "subtle", "primary"]);
   });
 });
