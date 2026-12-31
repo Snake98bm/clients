@@ -2075,6 +2075,54 @@ describe("NotificationBackground", () => {
           expect(pushAddLoginToQueueSpy).not.toHaveBeenCalled();
         });
 
+        it("and the `password` is the cipher's PIN combined with a one-time code, do not trigger a notification (PIN + code fill)", async () => {
+          const pinCipher = (option: string, password = "1234") =>
+            mock<CipherView>({
+              id: "cipher-id-1",
+              login: { username: "BBaggins", password, totp: "JBSWY3DPEHPK3PXP" },
+              fields: [{ name: "autofill-password-with-totp", value: option, type: 0 }],
+            });
+          activeAccountStatusMock$.next(AuthenticationStatus.Unlocked);
+
+          for (const [option, password] of [
+            ["true", "1234987654"],
+            ["append", "1234987654"],
+            ["prepend", "9876541234"],
+          ]) {
+            getAllDecryptedForUrlSpy.mockResolvedValueOnce([pinCipher(option)]);
+            await notificationBackground.triggerCipherNotification(
+              { ...formEntryData, password },
+              tab,
+            );
+          }
+
+          expect(pushChangePasswordToQueueSpy).not.toHaveBeenCalled();
+          expect(pushAddLoginToQueueSpy).not.toHaveBeenCalled();
+        });
+
+        it("and the `password` starts with the PIN but the PIN + code field is off, trigger an update cipher notification", async () => {
+          activeAccountStatusMock$.next(AuthenticationStatus.Unlocked);
+          getAllDecryptedForUrlSpy.mockResolvedValueOnce([
+            mock<CipherView>({
+              id: "cipher-id-1",
+              login: { username: "BBaggins", password: "1234", totp: "JBSWY3DPEHPK3PXP" },
+              fields: [],
+            }),
+          ]);
+
+          await notificationBackground.triggerCipherNotification(
+            { ...formEntryData, password: "1234987654" },
+            tab,
+          );
+
+          expect(pushChangePasswordToQueueSpy).toHaveBeenCalledWith(
+            ["cipher-id-1"],
+            mockFormattedURI,
+            "1234987654",
+            sender.tab,
+          );
+        });
+
         it("and cipher update candidates match `username` AND `password` and additionally `username` OR `password`, do not trigger a notification (nothing to change)", async () => {
           const storedCiphersForURL = [
             mock<CipherView>({

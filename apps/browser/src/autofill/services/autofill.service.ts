@@ -58,6 +58,7 @@ import AutofillField from "../models/autofill-field";
 import AutofillPageDetails from "../models/autofill-page-details";
 import AutofillScript from "../models/autofill-script";
 import { AUTOFILL_DENIED, FillOccurred, FillResult } from "../orchestration";
+import { getPasswordWithTotpOption } from "../utils/password-with-totp";
 import {
   fieldContainsKeyword,
   isNonLoginUsernameField,
@@ -903,24 +904,12 @@ export default class AutofillService implements AutofillServiceInterface {
     canAccessTotp: boolean,
   ): Promise<string | null> {
     const password = cipher.login?.password ?? null;
-    const totpKey = cipher.login?.totp;
-    if (password == null || !canAccessTotp || !totpKey) {
+    const option = getPasswordWithTotpOption(cipher);
+    if (password == null || !canAccessTotp || option == null) {
       return password;
     }
 
-    const option = cipher.fields
-      ?.find(
-        (f) =>
-          f.type !== FieldType.Linked &&
-          f.name?.trim().toLowerCase() === AutoFillConstants.PasswordWithTotpFieldName,
-      )
-      ?.value?.trim()
-      .toLowerCase();
-    if (option !== "true" && option !== "append" && option !== "prepend") {
-      return password;
-    }
-
-    const totpValue = (await firstValueFrom(this.totpService.getCode$(totpKey))).code;
+    const totpValue = (await firstValueFrom(this.totpService.getCode$(cipher.login.totp))).code;
     if (!totpValue) {
       return password;
     }

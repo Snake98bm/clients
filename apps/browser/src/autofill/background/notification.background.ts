@@ -71,6 +71,7 @@ import {
   FillCipherPolicy,
   SaveCandidate,
 } from "../services/abstractions/fill-cipher-policy";
+import { matchesPasswordWithTotp } from "../utils/password-with-totp";
 
 import {
   AddChangePasswordNotificationQueueMessage,
@@ -784,11 +785,16 @@ export default class NotificationBackground {
 
     // Reducer structured to avoid subsequent array iterations
     const ciphersByInputMatchCategory = ciphersForURL.reduce<CiphersByInputMatchCategory>(
-      (acc, { id, login }) => {
+      (acc, cipher) => {
+        const { id, login } = cipher;
         const usernameInputMatchesCipher =
           usernameFieldHasValue && login.username?.toLowerCase() === normalizedUsername;
+        // A login set to fill "PIN + one-time code" submits a different value every time;
+        // count it as the saved password so no "update password" prompt follows the fill.
         const passwordInputMatchesCipher =
-          currentPasswordFieldHasValue && login.password === currentPasswordFieldValue;
+          currentPasswordFieldHasValue &&
+          (login.password === currentPasswordFieldValue ||
+            matchesPasswordWithTotp(cipher, currentPasswordFieldValue));
         const newPasswordInputMatchesCipher =
           newPasswordFieldHasValue && login.password === newPasswordFieldValue;
 
