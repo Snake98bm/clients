@@ -125,21 +125,31 @@ describe("VaultItemCopyActionsComponent", () => {
       });
 
       it("uses the copy labels when the card fields are populated", () => {
-        (component.cipher() as any).__copyable = { cardNumber: true, securityCode: true };
+        (component.cipher() as any).__copyable = {
+          cardNumber: true,
+          securityCode: true,
+          expirationDate: true,
+        };
 
         fixture.detectChanges();
 
         expect(labelFor("bwi-hashtag")).toBe("translated-copyNumber");
         expect(labelFor("bwi-key")).toBe("translated-copySecurityCode");
+        expect(labelFor("bwi-calendar")).toBe("translated-copyExpirationDate");
       });
 
       it("uses the empty-state labels when the card fields are not populated", () => {
-        (component.cipher() as any).__copyable = { cardNumber: false, securityCode: false };
+        (component.cipher() as any).__copyable = {
+          cardNumber: false,
+          securityCode: false,
+          expirationDate: false,
+        };
 
         fixture.detectChanges();
 
         expect(labelFor("bwi-hashtag")).toBe("translated-noNumber");
         expect(labelFor("bwi-key")).toBe("translated-noSecurityCode");
+        expect(labelFor("bwi-calendar")).toBe("translated-noExpirationDate");
       });
     });
   });
@@ -326,6 +336,19 @@ describe("VaultItemCopyActionsComponent", () => {
   });
 
   describe("singleCopyableCard", () => {
+    it("returns the expiration date when it is the only available card value", () => {
+      (component.cipher() as any).__copyable = {
+        securityCode: false,
+        cardNumber: false,
+        expirationDate: true,
+      };
+
+      expect(component.singleCopyableCard).toEqual({
+        key: "copyExpirationDate",
+        field: "expirationDate",
+      });
+    });
+
     it("returns security code when it is the only available card value", () => {
       (component.cipher() as any).__copyable = {
         securityCode: true,

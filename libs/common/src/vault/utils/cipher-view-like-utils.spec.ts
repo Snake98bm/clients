@@ -653,6 +653,10 @@ describe("CipherViewLikeUtils", () => {
 
         expect(CipherViewLikeUtils.hasCopyableValue(cipherView, "cardNumber")).toBe(true);
         expect(CipherViewLikeUtils.hasCopyableValue(cipherView, "securityCode")).toBe(true);
+        expect(CipherViewLikeUtils.hasCopyableValue(cipherView, "expirationDate")).toBe(false);
+
+        cipherView.card = { expirationForCopy: "03/28" } as any;
+        expect(CipherViewLikeUtils.hasCopyableValue(cipherView, "expirationDate")).toBe(true);
       });
 
       it("returns true for identity fields", () => {
@@ -775,6 +779,21 @@ describe("CipherViewLikeUtils", () => {
 
         expect(CipherViewLikeUtils.hasCopyableValue(cipherListView, "cardNumber")).toBe(true);
         expect(CipherViewLikeUtils.hasCopyableValue(cipherListView, "securityCode")).toBe(true);
+        expect(CipherViewLikeUtils.hasCopyableValue(cipherListView, "expirationDate")).toBe(true);
+      });
+
+      it("offers the expiration date only for a card list view with a number", () => {
+        const noNumber = {
+          type: { card: { brand: "Visa" } },
+          copyableFields: ["CardSecurityCode"],
+        } as CipherListView;
+        const login = {
+          type: { login: {} },
+          copyableFields: ["CardNumber"],
+        } as unknown as CipherListView;
+
+        expect(CipherViewLikeUtils.hasCopyableValue(noNumber, "expirationDate")).toBe(false);
+        expect(CipherViewLikeUtils.hasCopyableValue(login, "expirationDate")).toBe(false);
       });
 
       it("returns true for copyable fields in an sshKey ciphers", () => {

@@ -80,6 +80,19 @@ export class CardView extends ItemView implements SdkCardView {
     return exp;
   }
 
+  /**
+   * The expiration date as card payment forms usually ask for it, `MM/YY` (e.g. "03/28").
+   * `undefined` unless both the month and the year are set.
+   */
+  get expirationForCopy(): string | undefined {
+    const month = parseInt(this.expMonth ?? "", 10);
+    const year = this.expYear ? normalizeExpiryYearFormat(this.expYear) : null;
+    if (!(month >= 1 && month <= 12) || !year) {
+      return undefined;
+    }
+    return ("0" + month).slice(-2) + "/" + `${year}`.slice(-2);
+  }
+
   static fromJSON(obj: Partial<Jsonify<CardView>> | undefined): CardView {
     return Object.assign(new CardView(), obj);
   }

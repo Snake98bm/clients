@@ -74,6 +74,7 @@ export class VaultItemCopyActionsComponent {
     const cardItems: CipherItem[] = [
       { key: "copySecurityCode", field: "securityCode" },
       { key: "copyNumber", field: "cardNumber" },
+      { key: "copyExpirationDate", field: "expirationDate" },
     ];
     return this.findSingleCopyableItem(this.cipher(), cardItems);
   }
@@ -180,7 +181,8 @@ export class VaultItemCopyActionsComponent {
       return cipher.copyableFields.filter((field) => copyableCardFields.includes(field)).length;
     }
 
-    return [cipher.card.code, cipher.card.number].filter(Boolean).length;
+    return [cipher.card.code, cipher.card.number, cipher.card.expirationForCopy].filter(Boolean)
+      .length;
   }
 
   /** Sets the number of populated identity values for the cipher */

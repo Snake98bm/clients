@@ -1738,6 +1738,12 @@
     "message": "Copy security code",
     "description": "Copy credit card security code (CVV)"
   },
+  "copyExpirationDate": {
+    "message": "Copy expiration date"
+  },
+  "noExpirationDate": {
+    "message": "No expiration date"
+  },
   "copyUri": {
     "message": "Copy URI",
     "description": "Copy URI to clipboard"

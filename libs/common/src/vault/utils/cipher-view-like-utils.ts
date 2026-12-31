@@ -331,6 +331,15 @@ export class CipherViewLikeUtils {
         }
       }
 
+      // The list view carries no expiration date, so offer it for any card with a number;
+      // the full cipher is decrypted when it is copied.
+      if (copyField === "expirationDate") {
+        return (
+          this.getType(cipher) === CipherType.Card &&
+          (cipher.copyableFields?.includes("CardNumber") ?? false)
+        );
+      }
+
       let _copyField = copyField;
 
       if (_copyField === "username" && this.getType(cipher) === CipherType.Identity) {
@@ -352,6 +361,8 @@ export class CipherViewLikeUtils {
         return !!cipher.card?.number;
       case "securityCode":
         return !!cipher.card?.code;
+      case "expirationDate":
+        return !!cipher.card?.expirationForCopy;
       case "email":
         return !!cipher.identity?.email;
       case "phone":

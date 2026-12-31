@@ -26,6 +26,7 @@ export type CopyAction =
   | "totp"
   | "cardNumber"
   | "securityCode"
+  | "expirationDate"
   | "email"
   | "phone"
   | "address"
@@ -87,6 +88,7 @@ const CopyActions: Record<CopyAction, CopyActionInfo> = {
     protected: true,
     event: EventType.Cipher_ClientCopiedCardCode,
   },
+  expirationDate: { typeI18nKey: "expirationDate", protected: true },
   email: { typeI18nKey: "email", protected: true },
   phone: { typeI18nKey: "phone", protected: true },
   address: { typeI18nKey: "address", protected: true },

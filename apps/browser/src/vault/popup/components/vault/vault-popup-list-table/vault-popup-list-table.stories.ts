@@ -619,6 +619,8 @@ const buildProviders = (args: StoryArgs) => {
           copyVerificationCode: "Copy verification code",
           copyNumber: "Copy number",
           copySecurityCode: "Copy security code",
+          copyExpirationDate: "Copy expiration date",
+          noExpirationDate: "No expiration date",
           copyEmail: "Copy email",
           copyAddress: "Copy address",
           copyPhone: "Copy phone",

@@ -152,6 +152,8 @@ export class CopyCipherFieldDirective implements OnChanges {
         return _cipher.card?.number;
       case "securityCode":
         return _cipher.card?.code;
+      case "expirationDate":
+        return _cipher.card?.expirationForCopy;
       case "email":
         return _cipher.identity?.email;
       case "phone":

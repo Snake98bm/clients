@@ -120,6 +120,21 @@
         "
       ></button>
     </bit-item-action>
+    <bit-item-action>
+      <button
+        type="button"
+        bitIconButton="bwi-calendar"
+        size="small"
+        appCopyField="expirationDate"
+        [cipher]="_cipher"
+        [disabled]="disabled()"
+        [label]="
+          CipherViewLikeUtils.hasCopyableValue(_cipher, 'expirationDate')
+            ? ('copyExpirationDate' | i18n)
+            : ('noExpirationDate' | i18n)
+        "
+      ></button>
+    </bit-item-action>
   } @else {
     <bit-item-action>
       @if (singleCopyableCard) {
@@ -149,6 +164,9 @@
           </button>
           <button type="button" bitMenuItem appCopyField="securityCode" [cipher]="_cipher">
             {{ "copySecurityCode" | i18n }}
+          </button>
+          <button type="button" bitMenuItem appCopyField="expirationDate" [cipher]="_cipher">
+            {{ "copyExpirationDate" | i18n }}
           </button>
         </bit-menu>
       }

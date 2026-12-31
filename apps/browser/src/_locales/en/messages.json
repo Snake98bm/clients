@@ -168,6 +168,12 @@
   "copySecurityCode": {
     "message": "Copy security code"
   },
+  "copyExpirationDate": {
+    "message": "Copy expiration date"
+  },
+  "noExpirationDate": {
+    "message": "No expiration date"
+  },
   "copyName": {
     "message": "Copy name"
   },
